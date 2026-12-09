@@ -1395,12 +1395,7 @@ section[id]{scroll-margin-top:90px}
 </div>
 </div>
 <div>
-<form action="https://formsubmit.co/info@revivalmotoco.co.uk" enctype="multipart/form-data" id="sell-form" method="POST">
-<input name="_subject" type="hidden" value="New motorcycle offered to Revival Moto Co"/>
-<input name="_next" type="hidden" value="https://revivalmotoco.co.uk/thanks.html"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_url" type="hidden" value="https://revivalmotoco.co.uk/#sell"/>
-<input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<form id="sell-form" data-email-subject="Motorcycle offered to Revival Moto Co">
 <div class="form-grid-two">
 <div class="form-row"><label for="seller-name">Seller's Name</label><input autocomplete="name" id="seller-name" name="Seller name" required="" type="text"/></div>
 <div class="form-row"><label for="seller-email">Email Address</label><input autocomplete="email" id="seller-email" name="email" required="" type="email"/></div>
@@ -1418,10 +1413,11 @@ section[id]{scroll-margin-top:90px}
 <div class="form-row"><label for="faults">Known Mechanical &amp; Cosmetic Faults</label><textarea id="faults" name="Known mechanical and cosmetic faults" required=""></textarea></div>
 <div class="form-row"><label for="asking-price">Asking Price</label><input id="asking-price" name="Asking price" placeholder="£" type="text"/></div>
 <div class="form-row"><label for="extra-info">Additional Information</label><textarea id="extra-info" name="Additional information"></textarea></div>
-<div class="form-row"><label for="bike-photos">Photographs — Up To 10</label><input accept="image/jpeg,image/png,image/webp" id="bike-photos" multiple="" name="Motorcycle photographs" type="file"/><p class="form-note">JPG, PNG or WebP. Maximum 10 photographs and 10MB total.</p></div>
-<div class="form-error" hidden="" id="photo-error" role="alert"></div>
-<button class="btn form-submit" type="submit">Send Bike Details</button>
-<p class="form-note">Your details and photographs are submitted online to Revival Moto Co. You won't need to open an email app.</p>
+<p class="form-note">Attach any bike photos in your email app before sending.</p>
+<button class="btn form-submit" type="submit" disabled>Open email draft</button>
+<p class="form-note">We’ll put your details into an email draft. Tap Send in your email app, or email us directly at <a href="mailto:info@revivalmotoco.co.uk?subject=Motorcycle%20offered%20to%20Revival%20Moto%20Co">info@revivalmotoco.co.uk</a>.</p>
+<p data-email-status role="status" hidden></p>
+<textarea data-email-copy aria-label="Enquiry details to copy" rows="7" readonly hidden></textarea>
 </form>
 </div>
 </div>
@@ -1439,12 +1435,7 @@ section[id]{scroll-margin-top:90px}
 <p class="eyebrow">Servicing · Transport · Storage · Parts Cleaning · Motorcycle Sales</p>
 <h2 class="heading">Talk<br/>To Us</h2>
 <p style="color:rgba(232,224,208,0.65); font-size:0.95rem; margin-bottom:2rem;">Tell us what you need, whether it’s a job for the workshop, a place to store your bike or a question about one we’re selling.</p>
-<form action="https://formsubmit.co/info@revivalmotoco.co.uk" id="contact-form" method="POST">
-<input name="_subject" type="hidden" value="New Revival Moto Co website enquiry"/>
-<input name="_next" type="hidden" value="https://revivalmotoco.co.uk/thanks.html"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_url" type="hidden" value="https://revivalmotoco.co.uk/#contact"/>
-<input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<form id="contact-form" data-email-subject="Revival Moto Co website enquiry">
 <div class="form-row">
 <label>Name</label>
 <input name="Name" placeholder="Your name" required="" type="text"/>
@@ -1471,8 +1462,10 @@ section[id]{scroll-margin-top:90px}
 <label>Message</label>
 <textarea name="Message" placeholder="For workshop work: bike make/model, year and what needs doing. For transport: collection and delivery locations, bike and whether it runs. For cleaning: which removed parts you have." required=""></textarea>
 </div>
-<button class="btn form-submit" type="submit">Send Message</button>
-<p class="form-note">Your message is submitted online to Revival Moto Co.</p>
+<button class="btn form-submit" type="submit" disabled>Open email draft</button>
+<p class="form-note">We’ll put your details into an email draft. Tap Send in your email app, or email us directly at <a href="mailto:info@revivalmotoco.co.uk?subject=Revival%20Moto%20Co%20website%20enquiry">info@revivalmotoco.co.uk</a>.</p>
+<p data-email-status role="status" hidden></p>
+<textarea data-email-copy aria-label="Enquiry details to copy" rows="7" readonly hidden></textarea>
 </form>
 <div class="contact-direct">
 <p>Or directly</p>
@@ -1545,18 +1538,6 @@ section[id]{scroll-margin-top:90px}
   const genuineReviews=bikes.filter(b=>b.status==='sold' && b.review && b.reviewPermission);
   if(genuineReviews.length){ const sec=document.getElementById('reviews'); const grid=document.getElementById('review-grid'); sec.hidden=false; grid.innerHTML=genuineReviews.map(b=>`<article class="project-card"><div><div class="project-status">Verified RMC Customer</div><h3>${bikeName(b)}</h3><p class="review-quote">“${b.review}”</p></div></article>`).join(''); }
 
-  // Sell Your Bike: enforce up to ten photos and FormSubmit's 10MB total upload limit.
-  const photos=document.getElementById('bike-photos'); const photoError=document.getElementById('photo-error'); const sellForm=document.getElementById('sell-form');
-  function validatePhotos(){
-    if(!photos) return true;
-    const files=[...photos.files]; const total=files.reduce((n,f)=>n+f.size,0); const max=10*1024*1024;
-    let msg=''; if(files.length>10) msg='Please choose no more than 10 photographs.'; else if(total>max) msg='Those photographs are over 10MB in total. Please choose smaller files.';
-    if(photoError){ photoError.textContent=msg; photoError.hidden=!msg; }
-    return !msg;
-  }
-  if(photos) photos.addEventListener('change',validatePhotos);
-  if(sellForm) sellForm.addEventListener('submit',e=>{ if(!validatePhotos()){ e.preventDefault(); photos.focus(); } });
-
   if (new URLSearchParams(window.location.search).get('bike') === 'zx10-tomcat') {
     const contactForm = document.getElementById('contact-form');
     contactForm.elements.namedItem('Subject').value = 'A bike currently in stock';
@@ -1578,5 +1559,6 @@ section[id]{scroll-margin-top:90px}
 })();
 </script>
 <div style="padding:1rem;text-align:center;font-size:.85rem;line-height:1.6">Revival Moto Co Ltd · Registered in England and Wales · Company no. 17341424<br>Registered office for correspondence: 16 Orchard Road, Bridgnorth, WV16 5JU · <a href="privacy.html">Privacy notice</a></div>
+<script src="enquiry-email.js" defer></script>
 </body>
 </html>
