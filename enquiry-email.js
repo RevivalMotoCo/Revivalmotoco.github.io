@@ -3,11 +3,13 @@ const enquiryMailbox = "info@revivalmotoco.co.uk";
 for (const form of document.querySelectorAll("form[data-email-subject]")) {
   const submit = form.querySelector('button[type="submit"]');
   const status = form.querySelector("[data-email-status]");
-  const copy = form.querySelector("[data-email-copy]");
+  const details = form.querySelector("[data-email-copy]");
+  const actions = form.querySelector("[data-email-actions]");
+  const openEmail = form.querySelector("[data-email-open]");
+  const copy = form.querySelector("[data-email-copy-button]");
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-
     const lines = [];
     for (const [name, value] of new FormData(form)) {
       if (typeof value === "string" && value.trim()) {
@@ -15,21 +17,29 @@ for (const form of document.querySelectorAll("form[data-email-subject]")) {
       }
     }
 
-    copy.value = lines.join("\r\n\r\n");
-    copy.hidden = false;
-    status.hidden = false;
-
+    details.value = lines.join("\r\n\r\n");
+    const recipient = "mailto:" + enquiryMailbox;
     const subject = encodeURIComponent(form.dataset.emailSubject);
-    const body = encodeURIComponent(copy.value);
-    const draft = "mailto:" + enquiryMailbox + "?subject=" + subject + "&body=" + body;
+    const draft = recipient + "?subject=" + subject + "&body=" + encodeURIComponent(details.value);
+    openEmail.href = draft.length <= 1800 ? draft : recipient + "?subject=" + subject;
+    status.textContent = draft.length <= 1800
+      ? "Your details are ready. Open the draft and tap Send, or copy the details into your usual email app."
+      : "Your details are ready to copy. Paste them into a new email to " + enquiryMailbox + ".";
+    details.hidden = false;
+    actions.hidden = false;
+    status.hidden = false;
+    openEmail.focus();
+  });
 
-    if (draft.length > 1800) {
-      status.textContent = "Your details are ready to copy below. Use the email link above and paste them into your message.";
-      return;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(details.value);
+      status.textContent = "Copied. Paste your details into an email to " + enquiryMailbox + ".";
+    } catch {
+      details.focus();
+      details.select();
+      status.textContent = "Your details are selected. Copy them and paste them into an email to " + enquiryMailbox + ".";
     }
-
-    status.textContent = "Tap Send in your email app. If no draft opens, copy your details below and use the email link above.";
-    window.location.href = draft;
   });
 
   submit.disabled = false;
