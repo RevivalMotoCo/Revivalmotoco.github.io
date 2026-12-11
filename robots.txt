@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://revivalmotoco.co.uk/sitemap.xml
