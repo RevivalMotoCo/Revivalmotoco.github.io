@@ -1227,7 +1227,42 @@ section[id]{scroll-margin-top:90px}
 #stock .rmc-project-list .bike-body{grid-column:2;grid-row:1/span 2}
 @media(max-width:700px){#stock .rmc-project-list .bike-card{display:block}#tl-proof .proof-grid{grid-template-columns:1fr}}
 </style>
-</head>
+
+<style>
+.rmc-impact-hero{width:min(100%,1540px);margin:0 auto;padding:118px clamp(20px,5vw,82px) 48px;display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(24px,4vw,64px);align-items:center}
+.rmc-impact-copy{min-width:0}.rmc-impact-location{font-size:.68rem;letter-spacing:.14em;font-weight:700;color:#e8e0d0}
+.rmc-impact-hero h1{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(55px,7.1vw,112px);line-height:.88;letter-spacing:.005em;color:#f7f2e9;margin:20px 0 24px}
+.rmc-impact-hero h1 em{font-style:normal;color:#e89976}
+.rmc-impact-sub{font-size:clamp(17px,1.8vw,26px);font-weight:700;line-height:1.25;color:#e8e0d0;margin:0 0 12px}
+.rmc-impact-intro{font-size:clamp(16px,1.3vw,20px);max-width:47ch;line-height:1.65;color:#cfbfb0;margin:0 0 24px}
+.rmc-impact-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.rmc-impact-actions .btn{min-height:48px;padding:14px 20px;display:inline-flex;align-items:center;justify-content:center}
+.rmc-impact-signoff{font-size:13px;margin-top:22px;color:#bda99c}
+.rmc-impact-photo{margin:0;border:1px solid #6e4d3b;min-width:0;background:#201a18}
+.rmc-impact-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#151313}
+.rmc-impact-photo figcaption{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 15px;color:#eaded2}
+.rmc-impact-photo figcaption b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(20px,2vw,29px);letter-spacing:.04em;color:#fff3e7;line-height:1.1}
+.rmc-impact-photo figcaption small{font-size:12px;display:block;color:#bfa99c;line-height:1.4;margin-top:4px}
+.rmc-impact-status{flex-shrink:0;border:1px solid #a56b51;color:#ffc9ac;font-size:10px;padding:7px 8px;letter-spacing:.08em;text-decoration:none}
+.rmc-impact-ribbon{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;background:#1e1917;border-block:1px solid #633d2e;padding:16px 20px;color:#d48867;text-align:center}
+.rmc-impact-ribbon a{color:#e0c8bb;letter-spacing:.1em;font-weight:700;font-size:11px;text-decoration:none}
+.rmc-impact-ribbon span{font-size:10px}
+#build-journals img,.story-images img{height:auto;object-fit:contain;background:#151515}
+#build-journals .rmc-new-tile>img{width:100%;aspect-ratio:3/2}
+#build-journals .journal-status{font-size:11px;letter-spacing:.12em;font-weight:700;color:#e89976;margin:0 0 7px}
+.rmc-build-passport{margin:18px 0;padding:12px 14px;border:1px solid #77503e;background:#241c18}
+.rmc-build-passport summary{cursor:pointer;color:#f7dfcc;font-weight:700;line-height:1.5;min-height:26px}
+.rmc-build-passport ol{margin:12px 0 8px;padding-left:1.5rem;color:#d8c7b9;line-height:1.7}
+.rmc-build-passport li{padding:5px 0}.rmc-build-passport a{color:#e89976}
+.rmc-anchor{display:block;scroll-margin-top:92px}
+.stock-history{margin-top:22px;color:#cdb6a7}.stock-history a{color:#e89976}
+.rmc-sourcing{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px,4vw,36px);border:1px solid #805441;background:#241c18;margin-top:26px}
+.rmc-sourcing h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:2rem;font-weight:400;color:#f7f2e9;margin-bottom:8px}
+.rmc-sourcing p:not(.eyebrow){max-width:70ch;color:#d6c3b5;line-height:1.55}.rmc-sourcing .btn{flex-shrink:0}
+@media(max-width:900px){.rmc-impact-hero{grid-template-columns:1fr;padding-top:100px;gap:26px}.rmc-impact-hero h1{font-size:clamp(58px,11vw,100px);margin:15px 0 18px}.rmc-impact-photo{max-width:760px}}
+@media(max-width:700px){.rmc-impact-ribbon span{display:none}.rmc-impact-ribbon{gap:12px 20px}.rmc-sourcing{display:block}.rmc-sourcing .btn{margin-top:16px;white-space:normal}}
+@media(max-width:480px){.rmc-impact-hero{padding:96px 18px 30px}.rmc-impact-hero h1{font-size:clamp(45px,12vw,57px)}.rmc-impact-photo figcaption{padding:9px 10px;gap:6px;flex-wrap:wrap}.rmc-impact-photo figcaption small{font-size:11px}.rmc-impact-actions .btn{font-size:12px;padding:12px}.rmc-impact-signoff{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
 <!-- NAV -->
 <nav>
@@ -1264,40 +1299,34 @@ section[id]{scroll-margin-top:90px}
 </div>
 </nav>
 <!-- HERO -->
-<section class="hero branded-hero">
-<div class="hero-content">
-<p class="hero-tag">REVIVAL MOTO CO · ASTON MUNSLOW, SHROPSHIRE</p>
-<h1 class="hero-title">Motorcycle servicing &amp; recommissioning</h1>
-<p class="hero-identity">Proper motorcycle work. Tea usually on.</p>
-<p class="hero-body">Based in Aston Munslow, near Ludlow and Craven Arms. We service motorcycles, sort starting and running problems and put interesting classics and modern classics back on the road.</p>
-<div class="hero-actions"><a class="btn" href="workshop-services.html#quote">Get a workshop quote</a><a class="btn btn-ghost" href="#stock">See bikes for sale</a></div></div>
-<figure class="hero-photo"><img src="seo-images/tl1000r-workshop-2.webp" fetchpriority="high" width="1100" height="800" alt="The Suzuki TL1000R stripped for inspection on the Revival Moto Co workshop lift"><figcaption>THE RMC WORKSHOP <span>·</span> TL1000R STRIP-DOWN</figcaption></figure></section>
+<section class="rmc-impact-hero" id="home" aria-labelledby="home-headline">
+<div class="rmc-impact-copy"><p class="rmc-impact-location">REVIVAL MOTO CO · ASTON MUNSLOW, SHROPSHIRE</p><h1 id="home-headline">Interesting<br>motorcycles.<br><em>Properly sorted.</em></h1><p class="rmc-impact-sub">Motorcycle servicing &amp; recommissioning</p><p class="rmc-impact-intro">We service, maintain and bring interesting classics and modern classics back to life. An independent workshop near Ludlow and Craven Arms.</p><div class="rmc-impact-actions"><a class="btn" href="workshop-services.html#quote">Get a workshop quote</a><a class="btn btn-ghost" href="#stock">Explore our bikes</a></div><p class="rmc-impact-signoff">Proper motorcycle work. Tea usually on.</p></div>
+<figure class="rmc-impact-photo"><img src="seo-images/IMG_2466.webp" alt="Finished yellow 1998 Suzuki TL1000R in the Shropshire countryside" fetchpriority="high" decoding="async"><figcaption><span><b>1998 Suzuki TL1000R</b><small>Eight years in storage. Back on the road.</small></span><a class="rmc-impact-status" href="#build-journals">SOLD · Read the build</a></figcaption></figure></section>
+<div class="rmc-impact-ribbon"><a href="#workshop-services">SERVICING &amp; REPAIRS</a><span aria-hidden="true">◆</span><a href="#stock">MOTORCYCLE SALES</a><span aria-hidden="true">◆</span><a href="#workshop-services">STORAGE &amp; TRANSPORT</a><span aria-hidden="true">◆</span><a href="#build-journals">REAL WORK. REAL BIKES.</a></div>
 <section class="rmc-new-services" id="workshop-services"><div class="inner"><p class="eyebrow">HOW WE CAN HELP</p><h2>WHAT CAN WE DO FOR YOUR BIKE?</h2><p class="rmc-lead">Alongside the bikes we sell, we provide servicing, transport, parts cleaning and secure motorcycle storage in Shropshire.</p><div class="rmc-new-grid"><article class="rmc-new-tile"><img src="rmc-bsa-servicing.jpg" alt="BSA Bantam on the lift at Revival Moto Co" loading="lazy"><div><h3>Workshop Services</h3><p>Oil and filter changes, pre-MOT preparation, fork seals, brakes and bikes that won’t start. Tell us what you need and we’ll discuss a quote.</p><a href="workshop-services.html">See servicing &amp; repairs</a></div></article><article class="rmc-new-tile"><img src="seo-images/rmc-motorcycle-transport.webp" alt="Motorcycle secured on the Revival Moto Co transport trailer" loading="lazy"><div><h3>Motorcycle Transport</h3><p>Collection and delivery for motorcycles, including non-runners. Get in touch with your collection and destination details.</p><a href="motorcycle-transport.html">Transport details &amp; quotes</a></div></article><article class="rmc-new-tile"><img src="seo-images/rmc-ultrasonic-cleaner.webp" alt="Revival Moto Co ultrasonic cleaner for removed motorcycle components" loading="lazy"><div><h3>Ultrasonic Parts Cleaning</h3><p>Got removed components that need a thorough clean? Ask us about our parts-only ultrasonic service.</p><a href="ultrasonic-parts-cleaning.html">Parts cleaning details</a></div></article><article class="rmc-new-tile"><img class="rmc-storage-photo" src="rmc-motorcycle-storage.jpg" alt="Yellow Suzuki TL1000R beside a covered motorcycle in the Revival Moto Co storage unit" loading="lazy"><div><h3>Motorcycle Storage</h3><p><strong>Heated motorcycle storage is £10 per week.</strong> CCTV and alarm protection, with long-term discounts and optional charging, maintenance and cleaning.</p><a href="motorcycle-storage.html">Storage details &amp; quotes</a></div></article></div></div></section>
-<section id="tl-proof" class="section section--mid"><div class="inner">
- <div class="section-head"><div><p class="eyebrow">FROM THE WORKSHOP · SUZUKI TL1000R</p><h2 class="heading">From stripped to sold.</h2><p>The TL had sat for eight years. Here’s what was under the plastics, and how it looked when the work was done.</p></div></div>
- <div class="proof-grid"><figure><button type="button" class="photo-open" aria-label="Enlarge the stripped TL1000R photo"><img src="seo-images/tl1000r-workshop-1.webp" alt="Yellow TL1000R stripped on the lift, with the frame, engine and rear subframe exposed" loading="lazy"></button><figcaption><strong>On the lift</strong> Bodywork off and the frame and running gear exposed for inspection.</figcaption></figure><figure><button type="button" class="photo-open" aria-label="Enlarge the finished TL1000R advert photo"><img src="seo-images/IMG_2466.webp" alt="Finished yellow TL1000R in the Shropshire countryside, from the sale advert" loading="lazy"></button><figcaption><strong>Ready for its next owner</strong> The finished bike, photographed for the sale advert.</figcaption></figure></div>
- <div class="proof-text"><p>Fuel system cleaned, wiring repaired, new Bridgestones and chain and sprockets. The full journal shows what we found along the way.</p><a class="btn btn-ghost" href="tl1000r-build.html">Read the TL1000R build journal</a></div>
- </div></section><section class="section section--dark" id="stock"><div class="inner"><div class="section-head"><div><p class="eyebrow">MOTORCYCLES FOR SALE &amp; COMING SOON</p><h2>The Motorcycles</h2><p>Available bikes and those being prepared for sale.</p></div></div><div id="recommissioning" style="margin-top:1.5rem"><h3 class="heading" style="font-size:clamp(1.8rem,4vw,3rem)">We Find It. We Fix It. You Get To Ride It.</h3><p class="body-text" style="max-width:760px">We started RMC to get interesting bikes back on the road. We look for classics and modern classics we’d want to ride ourselves.</p></div><div class="rmc-projects-for-sale">
+<section class="section section--mid" id="build-journals">
+<div class="inner">
+<span class="rmc-anchor" id="tl-proof"></span><span class="rmc-anchor" id="in-the-workshop"></span><div class="section-head"><div><p class="eyebrow">FROM THE WORKSHOP · REAL BIKES, REAL WORK</p><h2 class="heading">Build Journals</h2><p>See what goes into bringing interesting motorcycles back to life, from the first strip-down to the finished bike.</p></div></div>
+<div class="rmc-new-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px),1fr))">
+<article class="rmc-new-tile">
+<img src="seo-images/tl1000r-workshop-1.webp" alt="Yellow TL1000R stripped on the lift, with the frame, engine and rear subframe exposed" loading="lazy">
+<div><p class="journal-status">SOLD</p><h3>1998 Suzuki TL1000R</h3><p>From stripped to sold. Eight years in storage, fuel system cleaned, wiring repaired, fresh tyres and new chain and sprockets.</p><details class="rmc-build-passport"><summary>Open the TL's build passport</summary><ol><li>Arrival &amp; first inspection</li><li>Bodywork off, fuel system &amp; throttle bodies cleaned</li><li>Wiring, running gear &amp; reassembly</li><li>Back on the road</li></ol><a href="tl1000r-build.html">See the full chronological journal →</a></details><a href="tl1000r-build.html">Read the TL1000R build journal</a></div>
+</article>
+<article class="rmc-new-tile">
+<img src="bmw-k75c-journal/mot-day-side.webp" alt="Finished white BMW K75C outside on MOT day, shown from the right side" style="object-fit:contain;background:#151515" loading="lazy">
+<div><p class="journal-status">RESERVED · NOT FOR SALE</p><h3>1988 BMW K75C</h3><p>15,039 miles. Passed its MOT on 19 December with no advisories. Post-MOT checks are ongoing; we’re waiting for a gear-position sensor and side stand.</p><details class="rmc-build-passport"><summary>Open the BMW's build passport</summary><ol><li><a href="bmw-k75c-build.html#collection">How we found it</a></li><li><a href="bmw-k75c-build.html#fuel-system">Fuel system &amp; front brakes</a></li><li><a href="bmw-k75c-build.html#gearbox-out-clutch-splines">Gearbox out &amp; clutch splines</a></li><li><a href="bmw-k75c-build.html#mot-pass">MOT passed</a></li><li><a href="bmw-k75c-build.html#post-mot-checks">Post-MOT checks</a></li></ol></details><a href="bmw-k75c-build.html">Read the K75C build journal</a></div>
+</article>
+</div>
+</div>
+</section>
+<section class="section section--dark" id="stock"><div class="inner"><div class="section-head"><div><p class="eyebrow">AVAILABLE MOTORCYCLES</p><h2>The Motorcycles</h2><p>Current availability. Sold and reserved motorcycles are in our build journals.</p></div></div><div id="recommissioning" style="margin-top:1.5rem"><h3 class="heading" style="font-size:clamp(1.8rem,4vw,3rem)">We Find It. We Fix It. You Get To Ride It.</h3><p class="body-text" style="max-width:760px">We started RMC to get interesting bikes back on the road. We look for classics and modern classics we’d want to ride ourselves.</p></div><div class="rmc-projects-for-sale">
 <h3 class="heading">Recommissioning project for sale</h3>
 <p>Fancy a project? Take on the Tomcat yourself or ask us for a separate workshop quote.</p>
 <div class="rmc-project-list">
 <article class="bike-card"><a class="bike-card-imgwrap" style="display:block" href="zx10-sale-1.jpg"><img src="zx10-sale-1.jpg" alt="Kawasaki ZX-10 Tomcat – Right-side profile" loading="lazy"></a><div class="zx10-photo-strip" aria-label="More Kawasaki ZX-10 photos"><a href="zx10-sale-2.jpg"><img src="zx10-sale-2.jpg" alt="Kawasaki ZX-10 Tomcat – Front three-quarter view" loading="lazy"></a><a href="zx10-sale-3.jpg"><img src="zx10-sale-3.jpg" alt="Kawasaki ZX-10 Tomcat – Rear bodywork and exhaust" loading="lazy"></a><a href="zx10-sale-4.jpg"><img src="zx10-sale-4.jpg" alt="Kawasaki ZX-10 Tomcat – Tank and instruments" loading="lazy"></a></div><div class="bike-body"><h3>Kawasaki ZX-10 Tomcat</h3><p class="rmc-feature-price">£1,300</p><p>55,197 miles. Starts and runs. A replacement front mudguard, rear indicators and passenger grab rail are available separately if required. Please enquire for details.</p><p>Needs a service, fresh fluids, new tyres and a carburettor service. Fork seals may also need replacing.</p><a class="btn" href="?bike=zx10-tomcat#contact">Ask about the Tomcat</a></div></article>
 </div>
 <p>The Tomcat needs recommissioning before road use. If you’re taking it as it stands, please bring a van or trailer. No additional warranty is included. Your statutory rights are unaffected.</p>
-</div><div class="rmc-projects-for-sale" id="in-the-workshop">
-<h3 class="heading">Recommissioned · reserved</h3>
-<div class="rmc-project-list">
-<article class="bike-card">
-<a class="bike-card-imgwrap" style="display:block" href="bmw-k75c-build.html"><img src="bmw-k75c-journal/workshop.webp" alt="White BMW K75C on the workshop lift" loading="lazy"></a>
-<div class="bike-body">
-<h3>1988 BMW K75C</h3>
-<p>15,039 miles, original white paint and factory panniers. Passed its MOT on 19 December with no advisories. Reserved, not available for sale.</p>
-<a class="btn" href="bmw-k75c-build.html">Read the BMW build journal</a>
-</div>
-</article>
-</div>
-</div>
-<details class="sold-disclosure"><summary>Previously sold · 1998 Suzuki TL1000R</summary><article class="rmc-feature-bike"><a class="rmc-feature-image" href="tl1000r-for-sale.html"><img alt="1998 yellow Suzuki TL1000R fully assembled, left-side view in the Shropshire countryside" loading="lazy" src="seo-images/IMG_2466.webp"></a><div class="rmc-feature-info"><p class="rmc-feature-status">SOLD</p><h3>1998 Suzuki TL1000R</h3><p class="rmc-feature-meta">996cc V-twin · 40,490 miles · Yellow · 18 years with the last owner · 12 months MOT from 12.11.26</p><p>Extensively recommissioned, with new Bridgestone tyres, new chain and sprockets, and original Suzuki exhausts.</p><div class="rmc-feature-links"><a class="btn" href="tl1000r-for-sale.html">See the TL1000R</a><a class="rmc-feature-secondary" href="tl1000r-build.html">Read the build journal</a></div></div></article></details></div></section><!-- TRUST STRIP -->
+</div><p class="stock-history">Looking for a previous build? <a href="#build-journals">Explore our build journals →</a></p><aside class="rmc-sourcing"><div><p class="eyebrow">Looking for something specific?</p><h3>Tell us what you’re after.</h3><p>Have you got a particular classic or modern classic in mind? Tell us the make, model, budget and what you're looking for. We can discuss helping you find one.</p></div><a class="btn" href="#contact">Ask us about sourcing a bike</a></aside></div></section><!-- TRUST STRIP -->
 <div aria-label="Revival Moto Co promises" class="trust-strip">
 <div class="trust-inner">
 <div class="trust-item">Shropshire Based</div>
@@ -1394,21 +1423,7 @@ section[id]{scroll-margin-top:90px}
 </div>
 </section>
 <!-- YOUTUBE -->
-<section class="section section--mid" id="build-journals">
-<div class="inner">
-<div class="section-head"><div><h2 class="heading">Build Journals</h2></div></div>
-<div class="rmc-new-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px),1fr))">
-<article class="rmc-new-tile">
-<img src="seo-images/IMG_2466.webp" alt="Recommissioned yellow Suzuki TL1000R" loading="lazy">
-<div><h3>1998 Suzuki TL1000R</h3><p>Eight years in storage. See what we found under the fairings and what it took to get the TL back on the road.</p><a href="tl1000r-build.html">Read the TL1000R build journal</a></div>
-</article>
-<article class="rmc-new-tile">
-<img src="bmw-k75c-journal/mot-day-side.webp" alt="Finished white BMW K75C outside on MOT day, shown from the right side" style="object-fit:contain;background:#151515" loading="lazy">
-<div><h3>1988 BMW K75C</h3><p>Follow the work on our 15,039-mile K75C, starting with the fuel system and front brakes.</p><a href="bmw-k75c-build.html">Read the K75C build journal</a></div>
-</article>
-</div>
-</div>
-</section>
+
 <section class="section section--mid" id="watch">
 <div class="inner">
 <div class="yt-grid">
@@ -1472,7 +1487,7 @@ section[id]{scroll-margin-top:90px}
 <div>
 <p class="eyebrow">Servicing · Transport · Storage · Parts Cleaning · Motorcycle Sales</p>
 <h2 class="heading">Talk<br>To Us</h2>
-<p style="color:rgba(232,224,208,0.65); font-size:0.95rem; margin-bottom:2rem;">Tell us what you need, whether it’s a job for the workshop, a place to store your bike or a question about one we’re selling.</p>
+<p style="color:rgba(232,224,208,0.65); font-size:0.95rem; margin-bottom:2rem;">Tell us what you need, whether it’s a job for the workshop, a place to store your bike, a question about one we’re selling or a motorcycle you’d like help finding.</p>
 <div id="enquiry-context" class="rmc-route-note" hidden><strong>Enquiring about the Kawasaki ZX-10 Tomcat?</strong> Please mention the Tomcat in your message so we can get back to you about the right bike.</div><div class="rmc-form"><p class="rmc-form-links">If the form doesn’t load, <a href="https://tally.so/r/4a27DX">open it directly</a> or <a href="mailto:info@revivalmotoco.co.uk?subject=General%20enquiry">email us instead</a>. <a href="privacy.html">Privacy notice</a>.</p><iframe src="https://tally.so/embed/4a27DX?hideTitle=1&amp;dynamicHeight=1" width="100%" height="650" frameborder="0" marginheight="0" marginwidth="0" title="General enquiry form" loading="lazy"></iframe></div><div class="contact-direct">
 <p>Or directly</p>
 <a href="mailto:info@revivalmotoco.co.uk">info@revivalmotoco.co.uk</a>
